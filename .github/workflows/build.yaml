@@ -60,13 +60,18 @@ jobs:
        sed -i 's|gcc -Werror|gcc-14 -Werror|g' targets/linux/check-libraries
     - name: Copy app App
       run: |
-        cp -r ./ lambdanative/apps/XMPPChat
+        mkdir -p lambdanative/apps/XMPPChat
+        cp FONTS lambdanative/apps/XMPPChat
+        cp VERSION lambdanative/apps/XMPPChat
+        cp MODULES lambdanative/apps/XMPPChat
+        cp main.scm lambdanative/apps/XMPPChat
+        cp artwork.png lambdanative/apps/XMPPChat
     - name: Android build
       working-directory: lambdanative
       run: |
         sed -i 's/python/python3/g' targets/android/check-tools
         mkdir -p ~/.cache/lambdanative/android/support
-        ./configure TomatoDiseaseClassifier --verbose android
+        ./configure XMPPChat --verbose android
         make || { echo "Android build failed"; cat config.log; exit 1; }
     - name: APK output
       run: |
@@ -75,6 +80,6 @@ jobs:
 
     - uses: actions/upload-artifact@v7
       with:
-        name: TomatoDiseaseClassifier.apk
+        name: XMPPChat.apk
         path: ~/.cache/lambdanative/packages/*.apk
         archive: false
